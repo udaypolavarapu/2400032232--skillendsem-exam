@@ -1,0 +1,67 @@
+
+
+const readline = require("readline");
+
+
+const students = [
+  { id: 1, name: "Alice" },
+  { id: 2, name: "Bob" },
+  { id: 3, name: "Charlie" },
+  { id: 4, name: "David" },
+  { id: 5, name: "Eve" },
+  { id: 6, name: "Frank" },
+  { id: 7, name: "Grace" },
+  { id: 8, name: "Hannah" },
+  { id: 9, name: "Ian" },
+  { id: 10, name: "Jack" },
+  { id: 11, name: "Karen" },
+  { id: 12, name: "Leo" }
+];
+
+const pageSize = 4;
+let currentPage = 1;
+const totalPages = Math.ceil(students.length / pageSize);
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+
+function displayPage() {
+  console.clear();
+  console.log(`\n=== Student Records (Page ${currentPage} of ${totalPages}) ===\n`);
+  const start = (currentPage - 1) * pageSize;
+  const end = currentPage * pageSize;
+  const pageStudents = students.slice(start, end);
+
+  pageStudents.forEach(student => {
+    console.log(`${student.id}. ${student.name}`);
+  });
+
+  console.log("\nCommands: [n] Next Page  |  [p] Previous Page  |  [q] Quit");
+}
+
+
+function handleInput(input) {
+  input = input.trim().toLowerCase();
+  if (input === "n") {
+    if (currentPage < totalPages) currentPage++;
+    displayPage();
+  } else if (input === "p") {
+    if (currentPage > 1) currentPage--;
+    displayPage();
+  } else if (input === "q") {
+    console.log("Exiting...");
+    rl.close();
+    return;
+  } else {
+    console.log("Invalid command! Use n, p, or q.");
+  }
+
+  rl.question("Enter command: ", handleInput);
+}
+
+
+displayPage();
+rl.question("Enter command: ", handleInput);
